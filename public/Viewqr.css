@@ -1,0 +1,148 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+body {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 20px;
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #dbeafe, #e9d5ff);
+}
+
+/* Back to project link */
+body > a {
+align-self: flex-start;
+position: absolute;
+top: 25px;
+left: 25px;
+color: #2563eb;
+text-decoration: none;
+font-size: 16px;
+font-weight: bold;
+}
+
+body > a:hover {
+text-decoration: underline;
+}
+
+/* Input box */
+#qrcode {
+width: 100%;
+max-width: 350px;
+padding: 15px;
+margin-bottom: 20px;
+border: 2px solid #cbd5e1;
+border-radius: 10px;
+outline: none;
+background-color: white;
+font-size: 16px;
+transition: 0.3s;
+}
+
+#qrcode:focus {
+border-color: #6366f1;
+box-shadow: 0 0 8px rgba(99, 102, 241, 0.3);
+}
+
+/* QR code image */
+#imgsrc {
+display: block;
+width: 180px;
+height: 180px;
+object-fit: contain;
+padding: 10px;
+margin-bottom: 20px;
+background-color: white;
+border: 2px solid #e2e8f0;
+border-radius: 12px;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Generate button */
+button {
+padding: 14px 30px;
+border: none;
+border-radius: 10px;
+background: #4f46e5;
+color: white;
+font-size: 16px;
+font-weight: bold;
+cursor: pointer;
+transition: 0.3s;
+text-transform: capitalize;
+}
+
+button:hover {
+background: #3730a3;
+transform: translateY(-2px);
+box-shadow: 0 5px 12px rgba(79, 70, 229, 0.3);
+}
+
+button:active {
+transform: scale(0.97);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+body > a {
+top: 20px;
+left: 20px;
+font-size: 14px;
+}
+
+#qrcode {
+    max-width: 320px;
+}
+
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+body {
+padding: 15px;
+}
+
+
+body a {
+    top: 15px;
+    left: 15px;
+    font-size: 13px;
+}
+
+#qrcode {
+    max-width: 100%;
+    padding: 12px;
+    font-size: 14px;
+}
+
+#imgsrc {
+    width: 160px;
+    height: 160px;
+}
+
+button {
+    width: 100%;
+    max-width: 250px;
+    padding: 13px;
+    font-size: 15px;
+}
+
+}
+
+@media (max-width: 320px) {
+#imgsrc {
+width: 140px;
+height: 140px;
+}
+
+button {
+    max-width: 220px;
+}
+
+}

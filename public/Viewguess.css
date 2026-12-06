@@ -1,0 +1,97 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+body {
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+gap: 20px;
+padding: 20px;
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* Game input */
+#guess {
+width: 280px;
+max-width: 100%;
+padding: 15px;
+border: 2px solid #ddd;
+border-radius: 10px;
+outline: none;
+background-color: white;
+color: #333;
+font-size: 20px;
+text-align: center;
+transition: 0.3s;
+}
+
+#guess:focus {
+border-color: #ffd166;
+box-shadow: 0 0 10px rgba(255, 209, 102, 0.5);
+}
+
+/* Guess button */
+button {
+padding: 15px 30px;
+border: none;
+border-radius: 10px;
+background-color: #ffd166;
+color: #333;
+font-size: 17px;
+font-weight: bold;
+cursor: pointer;
+transition: 0.3s;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+background-color: #ffb703;
+transform: translateY(-3px);
+}
+
+button:active {
+transform: scale(0.96);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+#guess {
+width: 260px;
+font-size: 18px;
+}
+
+button {
+    padding: 13px 25px;
+    font-size: 16px;
+}
+
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+body {
+padding: 15px;
+gap: 15px;
+}
+
+#guess {
+    width: 100%;
+    max-width: 280px;
+    padding: 12px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    max-width: 280px;
+    padding: 13px;
+    font-size: 15px;
+}
+
+}

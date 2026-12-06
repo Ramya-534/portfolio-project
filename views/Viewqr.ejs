@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR code</title>
+    <link rel="stylesheet" href="Viewqr.css">
+</head>
+<body>
+    <a href="/projects">back to project</a>
+    <input type="text" id="qrcode"> 
+    <img src="" id="imgsrc">
+    <button onclick="generate()"> generateqrcode </button>
+
+    <script>
+        function generate(){
+          var qr = document.getElementById("qrcode").value;
+          imgsrc.src=" https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" + qr;
+          document.getElementById("qr").value = "";
+        }
+    </script>
+</body>
+</html>

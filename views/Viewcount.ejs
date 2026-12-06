@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Count</title>
+    <link rel="stylesheet" href="Viewcount.css">
+</head>
+<body>
+    <a href="/projects">back to projects</a>
+     <h1 id="count"> 0 </h1>
+
+    <button onclick="inc()"> + </button>
+    <button onclick="dec()"> - </button>
+    <button onclick="reset()"> reset </button>
+
+    <script>
+        let a = 0;
+
+        function inc(){
+            a++;
+            document.getElementById("count").innerHTML = a;
+        }
+
+        function dec(){
+            if(a>=0){
+                a--;
+                document.getElementById("count").innerHTML = a;
+            }
+        }
+
+        function reset(){
+            a=0;
+            document.getElementById("count").innerHTML = a;
+        }
+    </script>
+</body>
+</html>

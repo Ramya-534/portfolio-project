@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Password</title>
+    <link rel="stylesheet" href="Viewrand.css">
+</head>
+<body>
+    <a href="/projects">back to projects</a>
+    <input type="text" id="passwordBox">
+    <button onclick="rand()"> random password </button>
+    <button id="copys"> copy </button>
+
+    <script>
+        const passwordBox = document.getElementById("passwordBox");
+        let length = 12;
+
+        const upperCase = "ABCDEFGHIJKLMONOPQRSTUVWXYZ";
+        const lowerCase = "abcdefghijklmnoprstuvwxyz";
+        const numbers = "1234567890";
+        const specialSymbols = "!@#$%^&*()";
+
+        const allChar = upperCase + lowerCase + numbers + specialSymbols;
+        
+        function rand(){
+            var password = "";
+
+            while(password.length < length){
+                password += allChar[Math.floor(Math.random()*allChar.length)];
+            }
+            passwordBox.value = password;
+        }
+
+        copys.addEventListener('click',()=>{ 
+            passwordBox.select();
+            document.execCommand("copy");
+        })
+    </script> 

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>api</title>
+   <link rel="stylesheet" href="Viewapi.css">
+</head>
+<body>
+    <a href="/projects">back to projects</a>
+    <h1>Receipts</h1>
+    <input type="search" id="search" placeholder="Search Data...">
+    <div id="root"></div>
+    
+    <dialog id="dialog">
+        <button onclick="dialog.close()">close</button>
+        <p id="r"></p>
+    </dialog>
+    <h2>cart</h2>
+    <table id="table">
+        <tr>
+        <th>id</th>
+        <th>name</th>
+        <th>image</th>
+        </tr>
+    
+    </table>
+    <script>
+        const search = document.getElementById("search");
+        const root = document.getElementById("root");
+        const dialog=document.getElementById("dialog");
+       
+
+        fetch('https://dummyjson.com/recipes')
+            .then(res => res.json())
+            .then(res => {
+                root.innerHTML = res.recipes.map(e => `
+                    <div class="p">
+                        <img src=${e.image}>
+                        <h4> ${e.name}</h4>
+                        <h4>${e.rating}</h4>
+                        <h4> ${e.mealType}</h4>
+                        <button onclick="showIngredients('${e.ingredients.join("<br><br>")}')">ingredients</button>
+                
+                        <button onclick="showInstructions('${e.instructions.join("<br><br>")}')">instructions</button>
+
+                        <button onclick="addCart('${e.id}','${e.name}','${e.image}')">add cart</button>
+
+                         
+                        </div>   
+                ` ).join("");
+
+                search.addEventListener("input", () => {
+                    const value = search.value;
+                    const filter = value === ""
+                    ? res.recipes
+                    : res.recipes.filter(user => String(user.rating) ===(value));
+
+                    root.innerHTML = filter.map((e) => `
+                        <div>
+                            <img src=${e.image}>
+                            <p> ${e.name}</p>
+                            <p> ${e.rating}</p>
+                            <p> ${e.mealType}</p>
+                            <button onclick="showIngredients('${e.ingredients.join("<br><br>")}')">ingredients</button>
+                
+                            <button onclick="showInstructions('${e.instructions.join("<br><br>")}')">instructions</button>
+
+                            <button onclick="addCart('${e.id}','${e.name}','${e.image}')">add cart</button>
+
+                        </div>
+                    `).join("");
+
+                });
+            });
+
+            function showIngredients(a){
+                r.innerHTML=a;
+                dialog.showModal();
+            }
+            function showInstructions(b){
+                r.innerHTML=b;
+                dialog.showModal();
+            }
+            function addCart(id,name,image){
+                table.innerHTML+=`
+                <tr>
+                    <td>${id}</td>
+                    <td>${name}</td>
+                    <td><img src="${image}"></td>
+                </tr>
+                `
+            }
+    </script>
+
+</body>
+</html>

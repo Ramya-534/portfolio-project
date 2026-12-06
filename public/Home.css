@@ -1,0 +1,329 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* Universal Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    width: 100%;
+    background: linear-gradient(135deg, #c0caed, #f4dbe9, #a7d4f1);
+    color: #24304a;
+    text-transform: capitalize;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 20px;
+    overflow-x: hidden;
+}
+
+/* Background Decoration */
+body::before {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: rgba(129, 140, 248, 0.15);
+    border-radius: 50%;
+    top: -100px;
+    left: -100px;
+    filter: blur(30px);
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: rgba(244, 114, 182, 0.12);
+    border-radius: 50%;
+    bottom: -120px;
+    right: -100px;
+    filter: blur(35px);
+    z-index: -1;
+}
+
+/* Resume Button */
+body > button {
+    position: absolute;
+    text-transform: capitalize;
+    top: 50px;
+    right: 35px;
+
+    background: linear-gradient(135deg, #4338ca, #7c3aed);
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+
+    box-shadow: 0 6px 20px rgba(67, 56, 202, 0.2);
+    transition: all 0.3s ease;
+}
+body >button:hover{
+    background: navy;
+}
+body > button a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+}
+
+body > button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(141, 132, 235, 0.3);
+}
+
+/* Main Heading */
+h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    font-weight: 800;
+    color: #4338ca;
+    text-align: center;
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+
+    animation: fadeDown 1s ease;
+}
+
+/* Subtitle */
+p {
+    font-size: 20px;
+    font-weight: 500;
+    color: #64748b;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+
+    animation: fadeUp 1.2s ease;
+}
+
+/* Navigation Links */
+body > a {
+    display: inline-flex;
+    /* flex-direction: row; */
+    justify-content: center;
+    align-items: center;
+
+    min-width: 155px;
+    padding: 15px 30px;
+    margin: 10px;
+
+    background: rgba(255, 255, 255, 0.85);
+    color: #4338ca;
+
+    border: 1px solid rgba(99, 102, 241, 0.15);
+    border-radius: 14px;
+
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+
+    box-shadow: 0 8px 25px rgba(67, 56, 202, 0.08);
+    backdrop-filter: blur(10px);
+
+    transition: all 0.35s ease;
+    animation: fadeUp 1.4s ease;
+}
+
+/* Navigation Hover */
+body > a:hover {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(99, 102, 241, 0.25);
+}
+
+/* Button Click Effect */
+body > a:active {
+    transform: scale(0.96);
+}
+
+/* Animations */
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablet Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 100px 20px 40px;
+    }
+
+    h1 {
+        font-size: 45px;
+    }
+
+    p {
+        font-size: 18px;
+        margin-bottom: 30px;
+    }
+
+    body > a {
+        min-width: 130px;
+        padding: 13px 22px;
+        margin: 7px;
+        font-size: 15px;
+    }
+
+    body > button {
+        top: 20px;
+        right: 20px;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    body {
+        padding: 110px 15px 40px;
+    }
+
+    h1 {
+        font-size: 34px;
+        letter-spacing: -1px;
+    }
+
+    p {
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    body > button {
+        top: 18px;
+        right: 15px;
+        padding: 10px 18px;
+    }
+
+    body > button a {
+        font-size: 12px;
+    }
+
+   
+    body > a {
+    display: inline-flex;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin: 5px;
+    padding: 12px 5px;
+    font-size: 12px;
+    white-space: nowrap;
+    justify-content: center;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* FIX: COURSES, PROJECTS, WEBSITES SIDE BY SIDE */
+
+body {
+    display: grid !important;
+
+    grid-template-columns: repeat(3, 160px);
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+
+    column-gap: 20px;
+    row-gap: 15px;
+}
+
+/* Heading center */
+body > h1 {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+/* Paragraph center */
+body > p {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+/* All three anchor links in one row */
+body > a {
+    display: flex !important;
+    width: 100%;
+    min-width: 0;
+
+    justify-content: center;
+    align-items: center;
+
+    margin: 0;
+    padding: 15px 10px;
+
+    white-space: nowrap;
+}
+
+/* Resume button */
+body > button {
+    position: absolute;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    body {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 7px;
+        padding: 100px 12px 30px;
+    }
+    body > button{
+        top:190px;
+    }
+    body > a {
+        font-size: 11px;
+        padding: 12px 3px;
+    }
+
+    body > h1 {
+        font-size: 32px;
+    }
+
+    body > p {
+        font-size: 15px;
+    }
+}

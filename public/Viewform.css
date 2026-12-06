@@ -1,0 +1,316 @@
+/* body{
+    background-color: antiquewhite;
+    text-align: center;
+    margin-top: 70px;
+}
+
+input{
+    font-size: 20px;
+}
+button{
+    background-color: aquamarine;
+    color: blue;
+    margin-top: 20px;
+    padding: 10px 30px;
+    border:2px solid ;
+}
+form{
+    border: 2px solid;
+    padding: 70px 30px;
+    text-align: center;
+    text-transform: capitalize;
+
+}
+.box{
+    height: 80px;
+    width: 450px;
+    margin-left: 500px;
+}
+
+#mytable{
+    margin-top: 360px;
+    margin-left: 550px;
+}
+table tr th{
+    border: 2px solid;
+} */
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+body {
+font-family: Arial, sans-serif;
+background-color: #f2f5f9;
+padding: 30px;
+}
+
+/* Back link */
+body > a {
+display: inline-block;
+margin-bottom: 20px;
+text-decoration: none;
+color: #2563eb;
+font-size: 16px;
+font-weight: bold;
+}
+
+body > a:hover {
+text-decoration: underline;
+}
+
+/* Main background */
+.background {
+width: 100%;
+max-width: 1200px;
+margin: auto;
+}
+
+/* Form box */
+.box {
+width: 100%;
+max-width: 500px;
+margin: 0 auto 40px auto;
+background-color: white;
+padding: 30px;
+border-radius: 15px;
+box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Form fields */
+.form-data {
+margin-bottom: 20px;
+}
+
+.form-data label {
+display: block;
+margin-bottom: 8px;
+font-size: 16px;
+font-weight: bold;
+text-transform: capitalize;
+color: #333;
+}
+
+.form-data input {
+width: 100%;
+padding: 12px 15px;
+border: 1px solid #ccc;
+border-radius: 8px;
+font-size: 16px;
+outline: none;
+transition: 0.3s;
+}
+
+.form-data input:focus {
+border-color: #2563eb;
+box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+}
+
+/* Error message */
+.error {
+color: red;
+font-size: 13px;
+margin-top: 5px;
+}
+
+/* Submit button */
+.form-data button {
+width: 100%;
+padding: 12px;
+background-color: #2563eb;
+color: white;
+border: none;
+border-radius: 8px;
+font-size: 16px;
+font-weight: bold;
+cursor: pointer;
+transition: 0.3s;
+}
+
+.form-data button:hover {
+background-color: #1d4ed8;
+}
+
+/* Table container */
+#mytable {
+width: 100%;
+border-collapse: collapse;
+background-color: white;
+box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+border-radius: 10px;
+overflow: hidden;
+}
+
+/* Table heading */
+#mytable th {
+background-color: #2563eb;
+color: white;
+padding: 14px 10px;
+text-align: center;
+text-transform: capitalize;
+}
+
+/* Table cells */
+#mytable td {
+padding: 12px 10px;
+text-align: center;
+border-bottom: 1px solid #ddd;
+word-break: break-word;
+}
+
+/* Alternate rows */
+#mytable tr:nth-child(even) {
+background-color: #f8fafc;
+}
+
+/* Row hover */
+#mytable tr:hover {
+background-color: #eef4ff;
+}
+
+/* Delete and Edit buttons */
+#mytable button {
+padding: 7px 12px;
+margin: 3px;
+border: none;
+border-radius: 5px;
+color: white;
+cursor: pointer;
+font-size: 13px;
+}
+
+/* Delete button */
+#mytable button:first-child {
+background-color: #dc2626;
+}
+
+#mytable button:first-child:hover {
+background-color: #b91c1c;
+}
+
+/* Edit button */
+#mytable button:last-child {
+background-color: #16a34a;
+}
+
+#mytable button:last-child:hover {
+background-color: #15803d;
+}
+
+/* =========================
+Tablet
+========================= */
+
+@media (max-width: 768px) {
+
+body {
+    padding: 20px;
+}
+
+.box {
+    padding: 25px;
+}
+
+#mytable {
+    font-size: 14px;
+}
+
+#mytable th,
+#mytable td {
+    padding: 10px 6px;
+}
+
+#mytable button {
+    padding: 6px 9px;
+    font-size: 12px;
+}
+
+}
+
+/* =========================
+Mobile
+========================= */
+
+@media (max-width: 600px) {
+
+body {
+    padding: 15px;
+}
+
+body > a {
+    font-size: 14px;
+}
+
+.box {
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.form-data label {
+    font-size: 14px;
+}
+
+.form-data input {
+    padding: 11px;
+    font-size: 14px;
+}
+
+.form-data button {
+    padding: 11px;
+    font-size: 14px;
+}
+
+/* Make table scrollable on small screens */
+#mytable {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+#mytable th,
+#mytable td {
+    padding: 9px;
+}
+
+}
+
+/* =========================
+Small Mobile
+========================= */
+
+@media (max-width: 400px) {
+
+body {
+    padding: 10px;
+}
+
+.box {
+    padding: 15px;
+}
+
+.form-data {
+    margin-bottom: 15px;
+}
+
+.form-data input {
+    padding: 10px;
+}
+
+.form-data button {
+    padding: 10px;
+}
+
+#mytable {
+    font-size: 12px;
+}
+
+#mytable button {
+    padding: 5px 8px;
+    font-size: 11px;
+}
+
+}

@@ -1,0 +1,282 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* Universal Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Body */
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    text-transform: capitalize;
+
+    background: linear-gradient(
+        135deg,
+        #a1abcd,
+        #d2c9ce,
+        #a0ceec
+    );
+
+    padding: 40px 6%;
+    color: #24304a;
+    overflow-x: hidden;
+}
+
+/* Background Decoration */
+body::before {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    top: -100px;
+    left: -100px;
+    background: rgba(129, 140, 248, 0.15);
+    border-radius: 50%;
+    filter: blur(40px);
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    bottom: -120px;
+    right: -100px;
+    background: rgba(244, 114, 182, 0.12);
+    border-radius: 50%;
+    filter: blur(40px);
+    z-index: -1;
+}
+
+/* Back to Home */
+.a {
+    margin-bottom: 45px;
+}
+
+.a a {
+    display: inline-block;
+    text-decoration: none;
+
+    background: linear-gradient(
+        135deg,
+        #4338ca,
+        #7c3aed
+    );
+
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    box-shadow: 0 6px 20px rgba(67, 56, 202, 0.2);
+    transition: all 0.3s ease;
+}
+
+.a a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(67, 56, 202, 0.3);
+    background: linear-gradient(135deg, #312e81, #6d28d9);
+}
+
+/* Course Cards Container */
+.boxes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Individual Course Card */
+.box {
+    position: relative;
+    background: rgba(255, 255, 255, 0.85);
+
+    padding: 35px 25px;
+    min-height: 180px;
+
+    border-radius: 20px;
+    border: 1px solid rgba(99, 102, 241, 0.12);
+
+    box-shadow: 0 8px 30px rgba(67, 56, 202, 0.07);
+
+    backdrop-filter: blur(12px);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    transition: all 0.35s ease;
+    animation: fadeUp 0.8s ease both;
+}
+
+/* Card Top Decoration */
+.box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 3%;
+    width: 94%;
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #6366f1,
+        #a855f7,
+        #ec4899
+    );
+
+    border-radius:0 0 10px 10px;
+}
+
+/* Course Heading */
+.box h3 {
+    color: #4338ca;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 14px;
+
+    transition: color 0.3s ease;
+}
+
+/* Course Description */
+.box p {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+/* Hover Effect */
+.box:hover {
+    transform: translateY(-10px);
+    background: white;
+
+    box-shadow: 0 18px 35px rgba(99, 102, 241, 0.16);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+.box:hover h3 {
+    color: #7c3aed;
+}
+
+/* Card Animations */
+.box:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.box:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.box:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.box:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.box:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.box:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+.box:nth-child(7) {
+    animation-delay: 0.7s;
+}
+
+/* Fade Animation */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablet Responsive */
+@media (max-width: 900px) {
+    body {
+        padding: 35px 4%;
+    }
+
+    .boxes {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+    }
+
+    .box {
+        min-height: 170px;
+        padding: 30px 20px;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 550px) {
+    body {
+        padding: 25px 18px;
+    }
+
+    .a {
+        margin-bottom: 30px;
+    }
+
+    .a a {
+        font-size: 12px;
+        padding: 11px 20px;
+    }
+
+    .boxes {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .box {
+        min-height: 150px;
+        padding: 28px 20px;
+        border-radius: 16px;
+    }
+
+    .box h3 {
+        font-size: 19px;
+    }
+
+    .box p {
+        font-size: 13px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

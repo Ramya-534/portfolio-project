@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <link rel="stylesheet" href="Viewform.css">
+</head>
+
+<body>
+    <a href="/projects">back to project</a>
+    <div class="background">
+        <div class="box">
+            <form>
+                <div class="form-data">
+                    <label>firstname</label>
+                    <input type="text" id="firstname">
+                    <p class="error"></p>
+                </div>
+                <div class="form-data">
+                    <label>lastname</label>
+                    <input type="text" id="lastname">
+                    <p class="error"></p>
+                </div>
+                <div class="form-data">
+                    <label>password</label>
+                    <input type="password" id="password">
+                    <p class="error"></p>
+                </div>
+                <div class="form-data">
+                    <label>confirm password</label>
+                    <input type="password" id="confirmpassword">
+                    <p class="error"></p>
+                </div>
+                <div class="form-data">
+                    <button id="form">submit </button>
+                </div>
+        </div>
+
+
+        <table id="mytable">
+            <tr>
+                <th>Firstname</th>
+                <th>Lastname</th>
+                <th>Password</th>
+                <th>ConfirmPassword</th>
+            </tr>
+        </table>
+        </form>
+
+    </div>
+    </div>
+    <script>
+        form.addEventListener('click', (e) => {
+            e.preventDefault();
+            validInput();
+        })
+
+        const setError = (element, message) => {
+            const error = element.parentElement;
+            const error1 = error.querySelector('.error');
+            error1.innerHTML = message;
+        }
+
+        const setSuccess = (element) => {
+            const error = element.parentElement;
+            const error1 = error.querySelector('.error');
+            error1.innerHTML = "";
+        }
+
+        function validInput() {
+            const firstname = document.getElementById("firstname");
+            const lastname = document.getElementById("lastname");
+            const password = document.getElementById("password");
+            const confirmpassword = document.getElementById("confirmpassword");
+
+            if (firstname.value === "") {
+                setError(firstname, "enter the firstname");
+            } else {
+                setSuccess(firstname);
+            }
+
+            if (lastname.value === "") {
+                setError(lastname, "enter the lastname");
+            } else {
+                setSuccess(lastname);
+            }
+
+            if (password.value === "") {
+                setError(password, "enter the password");
+            } else {
+                setSuccess(password);
+            }
+
+            if (confirmpassword.value === "") {
+                setError(confirmpassword, "enter the confirmpassword");
+            } else if (password.value !== confirmpassword.value) {
+                setError(confirmpassword, "password and confirmpassword is not match");
+            }
+            else {
+                setSuccess(confirmpassword);
+            }
+
+            if (firstname.value === "" || lastname.value === "" || password.value === "" || confirmpassword.value === "") {
+                alert("enter data");
+            } else {
+
+                //     formdata.innerHTML+= `
+                //     <tr>
+                //         <td> ${firstname.value} </td>
+                //         <td> ${lastname.value} </td>
+                //         <td> ${password.value} </td>
+                //         <td> ${confirmpassword.value} </td>
+                //     </tr>
+                //     `
+                // }
+
+                var table = document.getElementById("mytable");
+                var row = table.insertRow();
+
+                row.insertCell(0).innerHTML = firstname.value;
+                row.insertCell(1).innerHTML = lastname.value;
+                row.insertCell(2).innerHTML = password.value;
+                row.insertCell(3).innerHTML = confirmpassword.value;
+
+
+                var a = row.insertCell(4);
+
+                var delete1 = document.createElement("button");
+                delete1.innerHTML = "delete";
+                a.appendChild(delete1);
+
+
+                var edit1 = document.createElement("button");
+                edit1.innerHTML = "edit";
+                a.appendChild(edit1);
+
+                delete1.addEventListener('click', () => {
+                    row.remove();
+                })
+
+                edit1.addEventListener('click', () => {
+                    document.getElementById("firstname").value = row.cells[0].innerHTML;
+                    document.getElementById("lastname").value = row.cells[1].innerHTML;
+                    document.getElementById("password").value = row.cells[2].innerHTML;
+                    document.getElementById("confirmpassword").value = row.cells[3].innerHTML;
+                    row.remove();
+                })
+
+                document.getElementById("firstname").value = "";
+                document.getElementById("lastname").value = "";
+                document.getElementById("password").value = "";
+                document.getElementById("confirmpassword").value = "";
+
+            }
+        }
+
+    </script>
+</body>
+
+</html>
